@@ -59,4 +59,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MyGame-Linux
-          path: dist/MyGame
+          path: /home/runner/work/pygame-mac-build/pygame-mac-build/dist
