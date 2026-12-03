@@ -1,12 +1,12 @@
-name: Build Game Executables
+name: Build macOS DMG
 
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch: # Allows you to click "Run workflow" manually in GitHub
+  workflow_dispatch:
 
 jobs:
-  build-macos:
+  build-macos-dmg:
     runs-on: macos-latest
 
     steps:
@@ -23,12 +23,19 @@ jobs:
           python -m pip install --upgrade pip
           pip install pygame-ce pyinstaller
 
-      - name: Build macOS executable
+      - name: Build macOS .app bundle
         run: |
-          pyinstaller --clean --onefile --add-data "song.mp3:." game.py
+          pyinstaller --clean --windowed --name "Gta6" --add-data "song.mp3:." game.py
 
-      - name: Upload macOS build
+      - name: Package .app into .dmg
+        run: |
+          mkdir -p dmg_staging
+          cp -R "dist/Gta6.app" dmg_staging/
+          ln -s /Applications dmg_staging/Applications
+          hdiutil create -volname "Gta6" -srcfolder dmg_staging -ov -format UDZO "dist/Gta6.dmg"
+
+      - name: Upload macOS DMG
         uses: actions/upload-artifact@v4
         with:
-          name: game-macos
-          path: dist/game
+          name: Gta6-macOS-DMG
+          path: dist/Gta6.dmg
