@@ -23,7 +23,7 @@ jobs:
 
       - name: Build Mac App
         run: |
-          pyinstaller --windowed --name "MyGame" game.py
+          pyinstaller --windowed --name --onefile "MyGame" game.py
 
       - name: Upload Mac App
         uses: actions/upload-artifact@v4
