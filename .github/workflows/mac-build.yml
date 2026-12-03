@@ -1,5 +1,5 @@
 
-name: Build Mac App
+name: Build Mac App and DMG
 
 on:
   workflow_dispatch:
@@ -19,14 +19,30 @@ jobs:
 
       - name: Install dependencies
         run: |
+          python -m pip install --upgrade pip
           pip install pygame pyinstaller
 
       - name: Build Mac App
         run: |
-          pyinstaller --windowed --onefile game.py
+          pyinstaller --windowed --name "MyGame" game.py
+
+      - name: Create DMG
+        run: |
+          hdiutil create \
+            -volname "MyGame" \
+            -srcfolder dist/MyGame.app \
+            -ov \
+            -format UDZO \
+            MyGame.dmg
 
       - name: Upload Mac App
         uses: actions/upload-artifact@v4
         with:
           name: MyGame-Mac
-          path: /Users/runner/work/pygame-mac-build/pygame-mac-build/dist
+          path: dist/MyGame.app
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyGame-DMG
+          path: MyGame.dmg
