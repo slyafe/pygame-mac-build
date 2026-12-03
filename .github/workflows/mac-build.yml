@@ -8,6 +8,7 @@ jobs:
   build-mac:
     runs-on: macos-latest
 
+
     steps:
       - name: Download project
         uses: actions/checkout@v4
@@ -22,30 +23,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install pygame pyinstaller
 
-      - name: Build Mac App
+      - name: Build Mac Executable
         run: |
           pyinstaller --onefile game.py
 
-      - name: Create DMG
-        run: |
-          hdiutil create \
-            -volname "MyGame" \
-            -srcfolder dist/MyGame.app \
-            -ov \
-            -format UDZO \
-            MyGame.dmg
-
-      - name: Upload Mac App
+      - name: Upload Mac Executable
         uses: actions/upload-artifact@v4
         with:
-          name: MyGame-Mac
-          path: dist/MyGame.app
+          name: MyGame-mac
+          path: dist/MyGame
 
-      - name: Upload DMG
-        uses: actions/upload-artifact@v4
-        with:
-          name: MyGame-DMG
-          path: MyGame.dmg
 
   build-linux:
     runs-on: ubuntu-latest
